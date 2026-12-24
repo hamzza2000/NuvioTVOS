@@ -117,6 +117,12 @@ mise install
 
 With an Apple TV simulator booted, run `./scripts/run-mobile.sh tvos s` or build the `NuvioTV` scheme in Xcode.
 
+### Build the iPhone app
+
+The iOS app target can be built as an unsigned IPA using the **Build unsigned iOS IPA** workflow. Run it manually from the repository's **Actions** tab with **Run workflow**, then download the `Nuvio-unsigned-iOS-IPA` artifact from the completed run. The workflow also runs when changes affecting the iOS app or its shared code are pushed to `main`.
+
+The IPA is unsigned and cannot be installed directly on an iPhone; use a sideloading tool to sign it with a certificate and provisioning profile for your device.
+
 ## Configuration & Tests
 
 Login is optional during development; the default Nuvio backend is configured for QR and email login. Unit tests are in [NuvioTVTests](./tvosApp/NuvioTVTests) and run with `scripts/test-tvos.sh`; UI tests use the separate `NuvioTV-UI` scheme. See the [UI validation notes](./tvosApp/NuvioTVUITests/README.md).
