@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/ios-unsigned-ipa.yml"
+      - ".github/workflows/unsigned-iOS.yml"
       - "iosApp/**"
       - "composeApp/**"
       - "MPVKit/**"
@@ -19,9 +20,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: unsigned-ios-ipa
+  cancel-in-progress: true
+
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-14
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
