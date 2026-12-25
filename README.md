@@ -119,7 +119,7 @@ With an Apple TV simulator booted, run `./scripts/run-mobile.sh tvos s` or build
 
 ### Build the iPhone app
 
-The iOS app target can be built as an unsigned IPA using the **Build unsigned iOS IPA** workflow. Run it manually from the repository's **Actions** tab with **Run workflow**, then download the `Nuvio-unsigned-iOS-IPA` artifact from the completed run. The workflow also runs when changes affecting the iOS app or its shared code are pushed to `main`.
+The iOS app target can be built as an unsigned, unoptimized IPA using the **Build unsigned iOS IPA** workflow. It uses the Debug build configuration to avoid the memory-intensive Kotlin/Native release linker; debug-only app features remain disabled. Run it manually from the repository's **Actions** tab with **Run workflow**, then download the `Nuvio-unsigned-iOS-IPA` artifact from the completed run. The workflow also runs when changes affecting the iOS app or its shared code are pushed to `main`.
 
 The IPA is unsigned and cannot be installed directly on an iPhone; use a sideloading tool to sign it with a certificate and provisioning profile for your device.
 
