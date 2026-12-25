@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - name: Check out repository
@@ -39,10 +39,13 @@ jobs:
           java-version: "17"
           cache: gradle
 
+      - name: Select Xcode 26
+        run: sudo xcode-select --switch /Applications/Xcode_26.3.app/Contents/Developer
+
       - name: Show Xcode version
         run: |
           xcodebuild -version
-          xcodebuild -version | grep -q "Xcode 27"
+          xcodebuild -version | grep -q "Xcode 26.3"
 
       - name: Resolve Swift packages
         run: |
