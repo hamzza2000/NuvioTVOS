@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0A1B2C3D4E5F60718293A4BD /* DownloadsWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 0A1B2C3D4E5F60718293A4B5 /* DownloadsWidgetExtension.appex */; };
 		7397CF462F80FE3A00AC0F84 /* MPVKit in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D4E5F6A7B8C9D0E1F2 /* MPVKit */; };
+		D1A2B3C4D5E6F708192A3B4E /* AetherEngine in Frameworks */ = {isa = PBXBuildFile; productRef = D1A2B3C4D5E6F708192A3B4D /* AetherEngine */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -93,6 +94,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D1A2B3C4D5E6F708192A3B4E /* AetherEngine in Frameworks */,
 				7397CF462F80FE3A00AC0F84 /* MPVKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -164,6 +166,7 @@
 			);
 			name = iosApp;
 			packageProductDependencies = (
+				D1A2B3C4D5E6F708192A3B4D /* AetherEngine */,
 				A1B2C3D4E5F6A7B8C9D0E1F2 /* MPVKit */,
 			);
 			productName = iosApp;
@@ -198,6 +201,7 @@
 			mainGroup = 4BD16EE0A246E7EC8E40D563;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				D1A2B3C4D5E6F708192A3B4C /* XCLocalSwiftPackageReference "../Vendor/AetherEngine" */,
 				F1E2D3C4B5A6F7E8D9C0B1A2 /* XCLocalSwiftPackageReference "../MPVKit" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -401,6 +405,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -431,6 +436,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -540,6 +546,10 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		D1A2B3C4D5E6F708192A3B4C /* XCLocalSwiftPackageReference "../Vendor/AetherEngine" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Vendor/AetherEngine;
+		};
 		F1E2D3C4B5A6F7E8D9C0B1A2 /* XCLocalSwiftPackageReference "../MPVKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../MPVKit;
@@ -547,6 +557,11 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		D1A2B3C4D5E6F708192A3B4D /* AetherEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D1A2B3C4D5E6F708192A3B4C /* XCLocalSwiftPackageReference "../Vendor/AetherEngine" */;
+			productName = AetherEngine;
+		};
 		A1B2C3D4E5F6A7B8C9D0E1F2 /* MPVKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = F1E2D3C4B5A6F7E8D9C0B1A2 /* XCLocalSwiftPackageReference "../MPVKit" */;

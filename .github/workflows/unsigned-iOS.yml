@@ -69,6 +69,41 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             archive
 
+      - name: Verify iOS-only playback frameworks
+        run: |
+          APP_PATH="$RUNNER_TEMP/Nuvio.xcarchive/Products/Applications/Nuvio.app"
+          FRAMEWORKS="$APP_PATH/Frameworks"
+          libraries=(
+            AetherLibavcodec
+            AetherLibavfilter
+            AetherLibavformat
+            AetherLibavutil
+            AetherLibdav1d
+            AetherLibswresample
+            AetherLibswscale
+            AetherLibzimg
+            AetherLibzvbi
+          )
+
+          for library in "${libraries[@]}"; do
+            binary="$FRAMEWORKS/$library.framework/$library"
+            test -f "$binary" || {
+              echo "Missing iOS AetherEngine dependency: $binary" >&2
+              exit 1
+            }
+            xcrun vtool -show-build "$binary" | grep -q "platform IOS" || {
+              echo "AetherEngine dependency is not built for iOS: $binary" >&2
+              exit 1
+            }
+          done
+
+          for tvos_framework in NodeMobile OpenJDKRuntime; do
+            test ! -e "$FRAMEWORKS/$tvos_framework.framework" || {
+              echo "tvOS-only framework must not be packaged for iOS: $tvos_framework" >&2
+              exit 1
+            }
+          done
+
       - name: Package unsigned IPA
         run: |
           APP_PATH="$RUNNER_TEMP/Nuvio.xcarchive/Products/Applications/Nuvio.app"
